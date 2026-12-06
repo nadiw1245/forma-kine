@@ -8,6 +8,7 @@
 
   <p>
     <a href="https://nadiw1245.github.io/forma-kine/"><img src="https://img.shields.io/badge/Live_Studio-Launch-1456d8?style=flat-square" alt="Live Studio" /></a>
+    <a href="#quickstart"><img src="https://img.shields.io/badge/Run_locally-npm_run_dev-0f766e?style=flat-square" alt="Run locally" /></a>
     <a href="https://github.com/nadiw1245/forma-kine/actions/workflows/cad-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nadiw1245/forma-kine/cad-ci.yml?style=flat-square&label=CAD%20CI" alt="CAD CI" /></a>
     <img src="https://img.shields.io/badge/Solids-31%2F31_Watertight-0b7a4b?style=flat-square" alt="31/31 Watertight" />
     <img src="https://img.shields.io/badge/Kernel-Forma_WASM_1.3MB-131821?style=flat-square" alt="Forma WASM" />
@@ -17,6 +18,7 @@
 
   <p>
     <a href="https://nadiw1245.github.io/forma-kine/">Live Studio</a> ·
+    <a href="#quickstart">Run locally</a> ·
     <a href="#before--after-auto-rectification">Auto-Rectify</a> ·
     <a href="#2d-feasibility-heatmap--monte-carlo-tolerance-yield">2D Map &amp; Yield</a> ·
     <a href="#6-verified-flagship-assemblies">Assemblies</a> ·
@@ -169,6 +171,9 @@ All **31/31 closed solids (`WT=ok NM=0 B=0`)** live as standalone scripts in [`e
 ---
 
 ## Quickstart
+
+> [!NOTE]
+> If the hosted **Live Studio** link returns 404 while GitHub Actions Pages deployment is paused, run `npm install && npm run dev` below to launch the full browser studio locally at `http://localhost:5178` (100% client-side in `forma.wasm`, zero GPU or backend required).
 
 ```bash
 git clone https://github.com/nadiw1245/forma-kine.git
