@@ -1,0 +1,53 @@
+units("mm")
+# Hollow Beveled Clamshell IoT Electronics Enclosure
+wall_t = 3.2     # @param min=2.4 max=5.0 step=0.2 unit=mm label="Shell wall thickness"
+hinge_off = 6.5  # @param min=6.0 max=16.0 step=0.5 unit=mm label="Hinge offset Y" rectify dir=up
+lid_h = 7.5      # @param min=5.0 max=12.0 step=0.5 unit=mm label="Lid thickness"
+lip_drop = 9.0   # @param min=2.0 max=12.0 step=0.5 unit=mm label="Rear overhang latch tab"
+
+_hy = 38.0 + hinge_off
+_hz = 33.0
+
+housing = box(108, 76, 31, z0=0)
+  | bevel(vertical, 8, segs=3)
+  | shell(wall_t, open_top=true)
+  | cut(box(24, 14, 10, at=(0, -38, 15)))
+  | cut(box(14, 4.0, 12), at=[(54, -14, 17), (54, 0, 17), (54, 14, 17)])
+  | add(cyl(3.8, 10), at=[(-38, -24, wall_t + 4.5), (38, -24, wall_t + 4.5), (-38, 24, wall_t + 4.5), (38, 24, wall_t + 4.5)])
+  | add(box(12, hinge_off + 6.0, 12, at=(-34, 36.0 + hinge_off / 2.0, 26.0)))
+  | add(box(12, hinge_off + 6.0, 12, at=(34, 36.0 + hinge_off / 2.0, 26.0)))
+  | add(cyl(6.2, 12, axis=x, at=(-34, _hy, _hz)))
+  | add(cyl(6.2, 12, axis=x, at=(34, _hy, _hz)))
+  | cut(cyl(3.15, 92, axis=x, at=(0, _hy, _hz)))
+  | mat("anodized_teal", color=(0.13, 0.48, 0.54), metallic=0.70, roughness=0.30)
+
+pcb = box(88, 56, 2.0, z0=wall_t + 10.1)
+  | bevel(vertical, 3.0, segs=2)
+  | cut(cyl(1.8, 8), at=[(-38, -24, wall_t + 11.1), (38, -24, wall_t + 11.1), (-38, 24, wall_t + 11.1), (38, 24, wall_t + 11.1)])
+  | add(box(15, 11, 5.2, at=(0, -21, wall_t + 14.3)))
+  | add(box(22, 22, 2.4, at=(-16, 4, wall_t + 13.0)))
+  | add(cyl(4.2, 7.0), at=[(24, 12, wall_t + 15.3), (24, -4, wall_t + 15.3)])
+  | mat("pcb_emerald", color=(0.13, 0.43, 0.27), metallic=0.18, roughness=0.56)
+
+heatsink = box(18, 18, 2.0, z0=wall_t + 14.3, at=(-16, 4, wall_t + 14.3))
+  | add(box(18, 2.2, 5.5), at=[(-16, -2.5, wall_t + 18.2), (-16, 4.0, wall_t + 18.2), (-16, 10.5, wall_t + 18.2)])
+  | mat("heatsink_copper", color=(0.82, 0.46, 0.24), metallic=0.88, roughness=0.22)
+
+hinge_pin = cyl(2.8, 86, segs=28, axis=x, at=(0, _hy, _hz))
+  | mat("stainless", color=(0.79, 0.82, 0.85), metallic=0.92, roughness=0.18)
+
+lid = box(108, 76, lid_h, z0=35.0)
+  | bevel(vertical, 8, segs=3)
+  | add(box(34, 6.0, 3.8, at=(0, -40.0, 37.2)))
+  | add(box(24, hinge_off + 11.5, 6.0, at=(0, 36.0 + (hinge_off + 11.5) / 2.0, 38.2)))
+  | add(box(24, 4.0, lip_drop, at=(0, _hy + 5.6, 36.0 - lip_drop / 2.0)))
+  | add(cyl(5.8, 24, axis=x, at=(0, _hy, _hz)))
+  | cut(cyl(3.25, 40, axis=x, at=(0, _hy, _hz)))
+  | mat("silver_alu", color=(0.76, 0.80, 0.85), metallic=0.84, roughness=0.24)
+
+assert watertight()
+assert grounded(housing, z=0)
+assert no_intersections()
+assert clearance(lid, hinge_pin) >= 0.30
+assert wall_min(housing) >= 2.0
+assert swing_clear(lid, housing, origin=(0, _hy, _hz), axis=(-1, 0, 0), deg=115, tol=2) >= 0.60

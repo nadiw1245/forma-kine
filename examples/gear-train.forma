@@ -1,0 +1,42 @@
+units("mm")
+# Coupled Involute Spur Gear Train (12T steel pinion + 20T brass wheel)
+mod = 2.5         # @param min=2.1 max=3.0 step=0.1 unit=mm label="Gear module"
+gear_h = 10.0     # @param min=6.0 max=16.0 step=1.0 unit=mm label="Face width"
+cd_offset = -0.25 # @param min=-0.4 max=1.6 step=0.05 unit=mm label="Center offset (backlash)" rectify dir=up
+spoke_r = 4.2     # @param min=2.5 max=5.4 step=0.2 unit=mm label="Wheel lightening hole R"
+
+_cd = mod * (12 + 20) / 2.0 + cd_offset
+
+def ring(n, r, z=0) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), z) for i in range(n)]
+
+carrier = box(_cd + 54, 58, 8, z0=0)
+  | move(_cd / 2.0, 0, 0)
+  | bevel(vertical, 18, segs=4)
+  | cut(cyl(5.2, 20), at=[(0, 0, 4), (_cd, 0, 4)])
+  | cut(cyl(3.2, 20), at=[(-16, -18, 4), (-16, 18, 4), (_cd + 16, -18, 4), (_cd + 16, 18, 4)])
+  | mat("dark_alu", color=(0.20, 0.24, 0.30), metallic=0.80, roughness=0.32)
+
+shaft_a = cyl(5.0, gear_h + 15, segs=32, z0=0)
+  | add(cyl(7.6, 2.0, segs=24, z0=gear_h + 10.5))
+  | mat("titanium_a", color=(0.78, 0.81, 0.85), metallic=0.93, roughness=0.18)
+
+shaft_b = cyl(5.0, gear_h + 15, segs=32, z0=0)
+  | add(cyl(7.6, 2.0, segs=24, z0=gear_h + 10.5))
+  | move(_cd, 0, 0)
+  | mat("titanium_b", color=(0.78, 0.81, 0.85), metallic=0.93, roughness=0.18)
+
+pinion = gear(12, module=mod, h=gear_h, bore=5.4, z0=9.0)
+  | mat("tool_steel", color=(0.48, 0.56, 0.67), metallic=0.90, roughness=0.21)
+
+wheel = gear(20, module=mod, h=gear_h, bore=5.4, z0=9.0)
+  | cut(cyl(spoke_r, gear_h + 6), at=ring(6, mod * 5.6, 9.0 + gear_h / 2.0))
+  | rot(0, 0, 180 / 20)
+  | move(_cd, 0, 0)
+  | mat("machined_brass", color=(0.83, 0.66, 0.27), metallic=0.88, roughness=0.23)
+
+assert watertight()
+assert grounded(carrier, z=0)
+assert clearance(pinion, shaft_a) >= 0.25
+assert clearance(wheel, shaft_b) >= 0.25
+assert section_loops(wheel, z=14) == 8
+assert swing_clear(pinion, wheel, origin=(0, 0, 14), axis=(0, 0, 1), deg=30, tol=3) >= 0.25

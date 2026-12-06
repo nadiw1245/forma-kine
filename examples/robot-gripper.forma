@@ -1,0 +1,59 @@
+units("mm")
+# Coupled Symmetrical Dual-Jaw Robotic End-Effector
+pivot_sep = 34.0 # @param min=29 max=40 step=1 unit=mm label="Pivot half-spacing Y"
+jaw_len = 62.0   # @param min=52 max=74 step=2 unit=mm label="Finger reach"
+pad_t = 11.5     # @param min=2.0 max=14.0 step=0.5 unit=mm label="Grip pad thickness" rectify dir=down
+payload_r = 10.0 # @param min=6.0 max=13.5 step=0.5 unit=mm label="Payload radius"
+
+body = box(50, 76, 24, at=(-25, 0, 12))
+  | bevel(vertical, 8, segs=3)
+  | add(box(38, pivot_sep * 2.0 + 22.0, 10, at=(10, 0, 5)))
+  | bevel(vertical, 5, segs=2)
+  | add(cyl(11.0, 12, segs=36, axis=x, at=(-55, 0, 12)))
+  | cut(cyl(5.5, 22, segs=28, axis=x, at=(-56, 0, 12)))
+  | cut(cyl(5.2, 30, segs=28), at=[(16, pivot_sep, 5), (16, -pivot_sep, 5)])
+  | cut(cyl(3.2, 30, segs=18), at=[(-38, -24, 12), (-38, 24, 12), (-12, -24, 12), (-12, 24, 12)])
+  | mat("anodized_slate", color=(0.20, 0.25, 0.33), metallic=0.82, roughness=0.28)
+
+cap = box(34, 48, 4.0, z0=24.0, at=(-25, 0, 24.0))
+  | bevel(vertical, 5, segs=2)
+  | add(cyl(4.5, 2.2, segs=20, z0=27.8, at=(-32, 0, 27.8)))
+  | mat("cobalt_trim", color=(0.12, 0.38, 0.78), metallic=0.72, roughness=0.26)
+
+pin_left = cyl(4.8, 30, segs=32, z0=0, at=(16, pivot_sep, 0))
+  | add(cyl(7.0, 3.2, segs=24, z0=29.0, at=(16, pivot_sep, 29.0)))
+  | mat("titanium_l", color=(0.78, 0.81, 0.85), metallic=0.93, roughness=0.18)
+
+pin_right = cyl(4.8, 30, segs=32, z0=0, at=(16, -pivot_sep, 0))
+  | add(cyl(7.0, 3.2, segs=24, z0=29.0, at=(16, -pivot_sep, 29.0)))
+  | mat("titanium_r", color=(0.78, 0.81, 0.85), metallic=0.93, roughness=0.18)
+
+jaw_left = cyl(10.5, 16, segs=32, z0=11.2, at=(16, pivot_sep, 11.2))
+  | add(box(jaw_len, 10.5, 14, at=(16 + jaw_len / 2.0, pivot_sep + 1.0, 19.2)))
+  | bevel(vertical, 3.0, segs=2)
+  | add(box(20, pad_t, 16, at=(16 + jaw_len - 10.0, pivot_sep - 3.8 - pad_t / 2.0, 19.2)))
+  | cut(cyl(5.25, 28, segs=32, at=(16, pivot_sep, 19.2)))
+  | cut(cyl(3.2, 24, segs=18), at=[(36, pivot_sep + 1.0, 19.2), (50, pivot_sep + 1.0, 19.2)])
+  | mat("machined_copper", color=(0.82, 0.44, 0.22), metallic=0.86, roughness=0.24)
+
+jaw_right = cyl(10.5, 16, segs=32, z0=11.2, at=(16, -pivot_sep, 11.2))
+  | add(box(jaw_len, 10.5, 14, at=(16 + jaw_len / 2.0, -pivot_sep - 1.0, 19.2)))
+  | bevel(vertical, 3.0, segs=2)
+  | add(box(20, pad_t, 16, at=(16 + jaw_len - 10.0, -pivot_sep + 3.8 + pad_t / 2.0, 19.2)))
+  | cut(cyl(5.25, 28, segs=32, at=(16, -pivot_sep, 19.2)))
+  | cut(cyl(3.2, 24, segs=18), at=[(36, -pivot_sep - 1.0, 19.2), (50, -pivot_sep - 1.0, 19.2)])
+  | mat("machined_copper_r", color=(0.82, 0.44, 0.22), metallic=0.86, roughness=0.24)
+
+payload = cyl(payload_r, 34, segs=40, z0=0, at=(64, 0, 0))
+  | bevel(top_rim, 1.8, segs=2)
+  | cut(cyl(payload_r * 0.42, 42, segs=28, at=(64, 0, 17)))
+  | mat("brass_payload", color=(0.83, 0.66, 0.27), metallic=0.89, roughness=0.22)
+
+assert watertight()
+assert grounded(body, z=0)
+assert grounded(payload, z=0)
+assert no_intersections()
+assert clearance(jaw_left, pin_left) >= 0.35
+assert clearance(jaw_right, pin_right) >= 0.35
+assert section_loops(payload, z=16) == 2
+assert swing_clear(jaw_left, payload, origin=(16, pivot_sep, 20), axis=(0, 0, -1), deg=16, tol=1.5) >= 0.80

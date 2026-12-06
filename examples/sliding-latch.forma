@@ -1,0 +1,40 @@
+units("mm")
+# Prismatic Linear Sliding Bolt Latch
+rail_clr = 0.8   # @param min=0.25 max=1.8 step=0.05 unit=mm label="Rail side clearance"
+nose_len = 28.0  # @param min=18 max=38 step=1 unit=mm label="Latch nose length"
+stop_x = 50.0    # @param min=44 max=86 step=0.5 unit=mm label="End-stop X position" rectify dir=up
+knob_h = 15.0    # @param min=8 max=24 step=1 unit=mm label="Thumb grip height"
+
+rail = box(202, 70, 10, z0=0)
+  | bevel(vertical, 7, segs=3)
+  | cut(cyl(4.2, 20), at=[(-85, -23, 5), (-85, 23, 5), (85, -23, 5), (85, 23, 5)])
+  | add(box(166, 12, 16), at=[(0, -24, 17), (0, 24, 17)])
+  | mat("silver_rail", color=(0.67, 0.72, 0.78), metallic=0.84, roughness=0.27)
+
+retainer = box(16, 35.2, 25, z0=10.0)
+  | move(35, 0, 0)
+  | cut(cyl(8.8, 28, segs=32, axis=x, at=(35, 0, 18.8)))
+  | bevel(vertical, 2.2, segs=2)
+  | mat("brass_bridge", color=(0.81, 0.65, 0.28), metallic=0.87, roughness=0.25)
+
+bumper = box(14, 34, 24, z0=10.0)
+  | bevel(vertical, 3.0, segs=2)
+  | move(stop_x, 0, 0)
+  | cut(cyl(2.6, 30), at=[(stop_x, -10, 22), (stop_x, 10, 22)])
+  | mat("carbon_steel", color=(0.21, 0.26, 0.33), metallic=0.82, roughness=0.31)
+
+_car_w = 36.0 - rail_clr * 2.0
+carriage = box(46, _car_w, 15, z0=10.8)
+  | move(-42, 0, 0)
+  | bevel(vertical, 3.2, segs=2)
+  | add(cyl(7.2, nose_len + 2.0, segs=32, axis=x, at=(-20 + nose_len / 2.0, 0, 18.8)))
+  | add(cyl(7.8, knob_h, segs=28, z0=25.0, at=(-48, 0, 25.0)))
+  | add(cyl(11.0, 4.2, segs=12, z0=25.0 + knob_h - 1.0, at=(-48, 0, 25.0 + knob_h - 1.0)))
+  | cut(cyl(3.8, 24), at=[(-30, -8, 18), (-30, 8, 18)])
+  | mat("machined_copper", color=(0.82, 0.45, 0.23), metallic=0.86, roughness=0.24)
+
+assert watertight()
+assert grounded(rail, z=0)
+assert no_intersections()
+assert clearance(carriage, rail) >= 0.50
+assert slide_clear(carriage, bumper, dir=(1, 0, 0), dist=42, tol=2.5) >= 0.80

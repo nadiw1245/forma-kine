@@ -1,0 +1,47 @@
+name: CAD Kinematic & Contract CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Build, Verify 6 Mechanisms, CLI & MCP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and build web studio + standalone CLI/MCP
+        run: npm run build
+
+      - name: Verify all 6 watertight mechanisms, auto-rectify & SHA-256 receipts
+        run: npm run verify:mechanisms
+
+      - name: Smoke-test standalone CLI commands (zero GPU)
+        run: |
+          mkdir -p artifacts
+          node bin/forma-kine.mjs list
+          node bin/forma-kine.mjs check examples/robot-gripper.forma --receipt artifacts/gripper-initial-receipt.json || true
+          node bin/forma-kine.mjs rectify examples/robot-gripper.forma --param pad_t --diff --json > artifacts/gripper-rectify.json
+          cp examples/robot-gripper.forma /tmp/gripper-fixed.forma
+          node bin/forma-kine.mjs rectify /tmp/gripper-fixed.forma --param pad_t --write
+          node bin/forma-kine.mjs check /tmp/gripper-fixed.forma --receipt artifacts/gripper-verified-receipt.json
+          node bin/forma-kine.mjs tolerance /tmp/gripper-fixed.forma --profile fdm_draft --samples 20 --json > artifacts/gripper-yield.json
+
+      - name: Smoke-test stdio JSON-RPC 2.0 MCP server
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | node bin/forma-kine-mcp.mjs
+
+      - name: Upload verification receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-kine-receipts
+          path: artifacts/

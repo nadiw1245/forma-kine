@@ -1,0 +1,18 @@
+# Forma Kine
+
+> Zero-GPU articulation clearance sweeps, auto-joint discovery, 2D feasibility heatmaps, Monte Carlo print-tolerance yield simulator, spatial contract CI gate, and stdio MCP server powered by wrong-nebula/forma (forma.wasm).
+
+- Repository: https://github.com/nadiw1245/forma-kine
+- Live Studio: https://nadiw1245.github.io/forma-kine/
+- Upstream Engine: https://github.com/wrong-nebula/forma
+- License: GPL-3.0-or-later
+
+## Key entry points
+- [README.md](README.md): Overview, benchmarks, CLI & MCP docs, and visual gallery
+- [SKILL.md](SKILL.md): Concise agent skill reference for MCP & CLI workflows
+- [src/engine/core-engine.ts](src/engine/core-engine.ts): Shared pure-TypeScript kernel (sweeps, auto-joints, contracts, rectifier, Monte Carlo, 2D heatmap, SHA-256 receipts)
+- [src/engine/parser.ts](src/engine/parser.ts): Forma-Pipe `@param` and `assert` parser
+- [cli/forma-kine.ts](cli/forma-kine.ts): Standalone CLI source (built to `bin/forma-kine.mjs`)
+- [cli/forma-kine-mcp.ts](cli/forma-kine-mcp.ts): Stdio JSON-RPC 2.0 MCP server (built to `bin/forma-kine-mcp.mjs`)
+- [examples/](examples/): 6 verified watertight `.forma` mechanical assemblies with declarative `assert` contracts
+- [.github/workflows/cad-ci.yml](.github/workflows/cad-ci.yml): GitHub Actions CI gate template

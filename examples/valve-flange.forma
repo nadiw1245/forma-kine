@@ -1,0 +1,47 @@
+units("mm")
+# Quarter-Turn Pipe Flange Valve Assembly
+stop_deg = 80.0  # @param min=72 max=145 step=1 unit=deg label="Stop post angle" rectify dir=up
+stop_r = 34.0    # @param min=26 max=42 step=1 unit=mm label="Stop orbit radius"
+lever_w = 14.0   # @param min=10 max=20 step=0.5 unit=mm label="Lever bar width"
+lever_len = 74.0 # @param min=56 max=92 step=2 unit=mm label="Lever reach"
+
+def ring(n, r, z=0) = [(r * cos(2 * pi * i / n + pi / 4), r * sin(2 * pi * i / n + pi / 4), z) for i in range(n)]
+
+_rad = stop_deg * pi / 180.0
+_sx = stop_r * cos(_rad)
+_sy = stop_r * sin(_rad)
+
+flange = cyl(60, 12, segs=48, z0=0)
+  | add(cyl(25, 12, segs=36, z0=11.0))
+  | cut(cyl(11.0, 40, segs=36, z0=-4))
+  | cut(cyl(5.2, 24), at=ring(4, 48, 6))
+  | mat("brushed_steel", color=(0.50, 0.58, 0.69), metallic=0.88, roughness=0.24)
+
+flange_bolts = cyl(7.2, 4.8, segs=6, z0=12.0, at=(48 * cos(pi / 4), 48 * sin(pi / 4), 12.0))
+  | add(cyl(7.2, 4.8, segs=6, z0=12.0, at=(48 * cos(3 * pi / 4), 48 * sin(3 * pi / 4), 12.0)))
+  | add(cyl(7.2, 4.8, segs=6, z0=12.0, at=(48 * cos(5 * pi / 4), 48 * sin(5 * pi / 4), 12.0)))
+  | add(cyl(7.2, 4.8, segs=6, z0=12.0, at=(48 * cos(7 * pi / 4), 48 * sin(7 * pi / 4), 12.0)))
+  | mat("bolt_dark", color=(0.24, 0.28, 0.34), metallic=0.88, roughness=0.26)
+
+stem = cyl(10.4, 42, segs=36, z0=2.0)
+  | add(cyl(13.8, 4.5, segs=6, z0=40.0))
+  | mat("titanium", color=(0.78, 0.81, 0.85), metallic=0.93, roughness=0.19)
+
+stop_lug = cyl(5.5, 24, segs=24, z0=12.0, at=(_sx, _sy, 12.0))
+  | add(cyl(7.4, 4.5, segs=6, z0=34.0, at=(_sx, _sy, 34.0)))
+  | mat("crimson_stop", color=(0.75, 0.21, 0.19), metallic=0.66, roughness=0.28)
+
+handle = cyl(17.2, 12.0, segs=36, z0=25.0)
+  | add(box(lever_len, lever_w, 10.0, at=(lever_len / 2.0, 0, 31.0)))
+  | bevel(vertical, 3.0, segs=2)
+  | add(cyl(lever_w * 0.64, 14.0, segs=24, z0=25.0, at=(lever_len, 0, 25.0)))
+  | cut(cyl(11.0, 24.0, segs=36, z0=20.0))
+  | mat("valve_brass", color=(0.82, 0.66, 0.28), metallic=0.88, roughness=0.23)
+
+assert watertight()
+assert grounded(flange, z=0)
+assert no_intersections()
+assert clearance(stem, flange) >= 0.50
+assert clearance(handle, stem) >= 0.45
+assert section_loops(flange, z=6) == 6
+assert swing_clear(handle, stop_lug, origin=(0, 0, 32), axis=(0, 0, 1), deg=90, tol=4) >= 1.00

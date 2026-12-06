@@ -1,0 +1,69 @@
+{
+  "name": "forma-kine",
+  "version": "0.2.0",
+  "private": false,
+  "description": "Zero-GPU articulation clearance sweeps, auto-joint discovery, spatial contract CI gate, 2D design-space feasibility maps, and Monte Carlo print-tolerance yield simulator powered by wrong-nebula/forma WASM.",
+  "license": "GPL-3.0-or-later",
+  "author": "Nadiw <nadiw.20260568@iit.ac.lk>",
+  "homepage": "https://nadiw1245.github.io/forma-kine/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nadiw1245/forma-kine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nadiw1245/forma-kine/issues"
+  },
+  "type": "module",
+  "bin": {
+    "forma-kine": "./bin/forma-kine.mjs",
+    "forma-kine-mcp": "./bin/forma-kine-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "examples/",
+    "public/forma.wasm",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "cad",
+    "forma",
+    "wasm",
+    "kinematics",
+    "clearance",
+    "tolerance",
+    "monte-carlo",
+    "3d-printing",
+    "dfm",
+    "robotics",
+    "mcp",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:web": "tsc --noEmit && vite build",
+    "build:cli": "node scripts/build-cli.mjs",
+    "build": "npm run build:web && npm run build:cli",
+    "preview": "vite preview",
+    "verify:mechanisms": "tsx scripts/verify-mechanisms.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.176.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
