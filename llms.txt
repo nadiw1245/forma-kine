@@ -3,7 +3,6 @@
 > Zero-GPU articulation clearance sweeps, auto-joint discovery, 2D feasibility heatmaps, Monte Carlo print-tolerance yield simulator, spatial contract CI gate, and stdio MCP server powered by wrong-nebula/forma (forma.wasm).
 
 - Repository: https://github.com/nadiw1245/forma-kine
-- Live Studio: https://nadiw1245.github.io/forma-kine/
 - Upstream Engine: https://github.com/wrong-nebula/forma
 - License: GPL-3.0-or-later
 
