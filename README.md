@@ -179,6 +179,8 @@ npm install
 npm run dev                  # Interactive studio at http://localhost:5178
 npm run build                # Builds dist/ web app, bin/ CLI & MCP, and examples/*.forma
 npm run verify:mechanisms    # Headless verification across all 6 mechanisms + exports
+
+node bin/forma-kine.mjs list # List built-in mechanisms from the standalone CLI
 ```
 
 ---
