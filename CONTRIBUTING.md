@@ -16,6 +16,7 @@ npm install
 npm run dev                  # Live studio at http://localhost:5178
 npm run build                # Type-check + Vite web bundle + CLI/MCP bundles + examples/*.forma
 npm run verify:mechanisms    # Headless WASM verification suite across every preset
+node bin/forma-kine.mjs list # Smoke-test standalone zero-GPU CLI
 npx tsx scripts/generate-assets.ts   # Regenerate zero-GPU quad renders in assets/renders/
 ```
 
