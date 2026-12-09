@@ -5,7 +5,7 @@
   "description": "Zero-GPU articulation clearance sweeps, auto-joint discovery, spatial contract CI gate, 2D design-space feasibility maps, and Monte Carlo print-tolerance yield simulator powered by wrong-nebula/forma WASM.",
   "license": "GPL-3.0-or-later",
   "author": "Nadiw <nadiw.20260568@iit.ac.lk>",
-  "homepage": "https://github.com/nadiw1245/forma-kine#readme",
+  "homepage": "https://forma-kine.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nadiw1245/forma-kine.git"

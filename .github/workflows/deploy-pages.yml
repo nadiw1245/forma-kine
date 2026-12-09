@@ -1,8 +1,8 @@
 name: Deploy Live Studio to GitHub Pages
 
+# Production Live Studio deploys automatically on Vercel (https://forma-kine.vercel.app).
+# Keep manual dispatch available here for optional GitHub Pages mirrors.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

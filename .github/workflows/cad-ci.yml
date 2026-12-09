@@ -1,9 +1,9 @@
 name: CAD Kinematic & Contract CI
 
+# Manual dispatch by default; re-enable `push` / `pull_request` triggers when
+# GitHub Actions runners are active on the repository account.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:

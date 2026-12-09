@@ -7,7 +7,8 @@
   </p>
 
   <p>
-    <a href="#quickstart"><img src="https://img.shields.io/badge/Run_locally-npm_run_dev-1456d8?style=flat-square" alt="Run locally" /></a>
+    <a href="https://forma-kine.vercel.app"><img src="https://img.shields.io/badge/Live_Studio-Launch_in_Browser-1456d8?style=flat-square" alt="Live Studio" /></a>
+    <a href="#quickstart"><img src="https://img.shields.io/badge/Run_locally-npm_run_dev-394455?style=flat-square" alt="Run locally" /></a>
     <img src="https://img.shields.io/badge/Solids-31%2F31_Watertight-0b7a4b?style=flat-square" alt="31/31 Watertight" />
     <img src="https://img.shields.io/badge/Contracts-39%2F39_Verified-0b7a4b?style=flat-square" alt="39/39 Verified" />
     <img src="https://img.shields.io/badge/Kernel-Forma_WASM_1.3MB-131821?style=flat-square" alt="Forma WASM" />
@@ -16,6 +17,7 @@
   </p>
 
   <p>
+    <a href="https://forma-kine.vercel.app"><strong>Live Studio</strong></a> ·
     <a href="#quickstart">Run locally</a> ·
     <a href="#before--after-auto-rectification">Auto-Rectify</a> ·
     <a href="#2d-feasibility-heatmap--monte-carlo-tolerance-yield">2D Map &amp; Yield</a> ·
@@ -26,7 +28,11 @@
 </div>
 
 <p align="center">
-  <img src="assets/hero_gripper_rectified.png" alt="Forma Kine — Dual-jaw robotic gripper auto-rectified with CAD crease edges, stroboscopic motion trails, unified diff, and verified clearance curve" width="100%" />
+  <a href="https://forma-kine.vercel.app">
+    <img src="assets/demo_walkthrough.gif" alt="Forma Kine workflow — Clash detection at 9.84 deg, 1-click auto-rectify to 8/8 pass, 2D feasibility heatmap, and Monte Carlo FDM print-tolerance yield" width="100%" />
+  </a>
+  <br />
+  <sub>Click to launch the interactive 3D studio at <a href="https://forma-kine.vercel.app"><strong>forma-kine.vercel.app</strong></a> — runs 100% client-side in WebAssembly (zero install, zero GPU).</sub>
 </p>
 
 ---
@@ -170,7 +176,7 @@ All **31/31 closed solids (`WT=ok NM=0 B=0`)** live as standalone scripts in [`e
 
 ## Quickstart
 
-Runs 100% locally in your browser via `forma.wasm` (Node >= 18, zero GPU, zero backend required):
+Try it instantly in your browser at **[forma-kine.vercel.app](https://forma-kine.vercel.app)** (zero install, zero GPU), or run 100% locally via `forma.wasm` (Node >= 18, zero backend required):
 
 ```bash
 git clone https://github.com/nadiw1245/forma-kine.git

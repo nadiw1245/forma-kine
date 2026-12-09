@@ -317,6 +317,7 @@ body,
 
 .btn-icon {
   appearance: none;
+  text-decoration: none;
   border: 1px solid var(--border);
   background: var(--bg-surface);
   color: var(--ink-secondary);
